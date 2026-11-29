@@ -67,12 +67,24 @@ int main (int argc, char *argv[]){
     unsigned int endereco;
     unsigned int pagina;
     char operacao;
-
     int time = 0;
     int pageFaults = 0;
     int paginasEscritas = 0;
     int quadrosOcupados = 0;
     srand(1);
+    int *proximos = NULL;
+
+    if (strcmp(algoritmo, "OTIMO") == 0) {
+        proximos = prepararProximos(arquivo, s, totalPaginas);
+        if (proximos == NULL) {
+            printf("Erro ao preparar acessos futuros!\n");
+            fclose(arquivo);
+            free(memoria);
+            free(tabelaPaginas);
+            return 1;
+        }
+    }
+
     while (fscanf(arquivo, "%x %c", &endereco, &operacao) == 2) {
         if (strcmp(algoritmo, "NRU") == 0 &&
         time > 0 && time % 100 == 0) {
@@ -102,7 +114,7 @@ int main (int argc, char *argv[]){
                         quadro = nru(memoria, numeroQuadros);
                     }
                     else {
-                    quadro = 0;
+                    quadro = otimo(memoria, numeroQuadros);
                      } 
                     
                      if (memoria[quadro].M == 1) {
@@ -120,8 +132,13 @@ int main (int argc, char *argv[]){
             tabelaPaginas[pagina] = quadro;
         
          }
+
           memoria[quadro].R = 1;
           memoria[quadro].ultimoAcesso = time;
+
+        if (proximos != NULL) {
+             memoria[quadro].proximoAcesso = proximos[time];
+        }
 
         if (operacao == 'W') {
             memoria[quadro].M = 1;
@@ -141,6 +158,7 @@ int main (int argc, char *argv[]){
     printf("Bits do offset: %d\n", s);
     printf("Total de paginas virtuais: %d\n", totalPaginas);
     
+    free(proximos);
     free(memoria);
     free(tabelaPaginas);
     return 0; 

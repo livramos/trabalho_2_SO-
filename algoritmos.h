@@ -19,4 +19,7 @@ int fifo(Quadro memoria[], int n);
 int lru(Quadro memoria[], int n);
 int nru(Quadro memoria[], int n);
 int nru(Quadro memoria[], int n);
+int otimo(Quadro memoria[], int n);
+int *prepararProximos(FILE *arquivo, int s, int totalPaginas);
+
 #endif
