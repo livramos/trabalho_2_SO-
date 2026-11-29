@@ -1,3 +1,6 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #ifndef ALGORTIMOS_H
 #define ALGORTIMOS_H
 
@@ -13,5 +16,7 @@ typedef struct{
 } Quadro;
 
 int fifo(Quadro memoria[], int n);
-
+int lru(Quadro memoria[], int n);
+int nru(Quadro memoria[], int n);
+int nru(Quadro memoria[], int n);
 #endif

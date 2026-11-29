@@ -1,6 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+
 #include "algoritmos.h"
 
 int main (int argc, char *argv[]){
@@ -74,8 +72,15 @@ int main (int argc, char *argv[]){
     int pageFaults = 0;
     int paginasEscritas = 0;
     int quadrosOcupados = 0;
-
+    srand(1);
     while (fscanf(arquivo, "%x %c", &endereco, &operacao) == 2) {
+        if (strcmp(algoritmo, "NRU") == 0 &&
+        time > 0 && time % 100 == 0) {
+
+             for (int i = 0; i < quadrosOcupados; i++) {
+                memoria[i].R = 0;
+            }
+        }
         pagina = endereco >> s;
         int quadro = tabelaPaginas[pagina];
          if (quadro == -1) {
@@ -87,17 +92,24 @@ int main (int argc, char *argv[]){
                 }
               else {
 
-                 if (strcmp(algoritmo, "FIFO") == 0) {
+                    if (strcmp(algoritmo, "FIFO") == 0) {
                     quadro = fifo(memoria, numeroQuadros);
-                    } else {
+                    }
+                    else if (strcmp(algoritmo, "LRU") == 0) {
+                     quadro = lru(memoria, numeroQuadros);
+                    }
+                    else if (strcmp(algoritmo, "NRU") == 0) {
+                        quadro = nru(memoria, numeroQuadros);
+                    }
+                    else {
                     quadro = 0;
-                  }
+                     } 
                     
-                 if (memoria[quadro].M == 1) {
+                     if (memoria[quadro].M == 1) {
                      paginasEscritas++;
                     }
 
-                tabelaPaginas[memoria[quadro].pagina] = -1;
+                     tabelaPaginas[memoria[quadro].pagina] = -1;
                      }
 
             memoria[quadro].pagina = pagina;
