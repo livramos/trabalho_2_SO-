@@ -157,15 +157,3 @@ Exemplo de resultados obtidos utilizando o arquivo `matriz.log`, páginas de 8 K
 
 Os resultados completos das 64 simulações estão disponíveis no arquivo `resultados.csv`.
 
-## Integrantes
-
-- Nome — Matrícula
-- Nome — Matrícula
-
-## Informações acadêmicas
-
-- **Instituição:** Pontifícia Universidade Católica do Rio de Janeiro (PUC-Rio)
-- **Disciplina:** INF1316 — Sistemas Operacionais
-- **Semestre:** 2026.2
-- **Trabalho:** Gerência de Memória Virtual
-- **Linguagem:** C
