@@ -22,7 +22,8 @@ int main (int argc, char *argv[]){
     }
 
     if( memoriaMB !=2 && memoriaMB!=4){
-        printf("Tamanho de memoria!\n");
+        printf("Tamanho de memoria invalido!\n");
+        return 1;
     }
 
     if(strcmp(algoritmo,"FIFO") !=0 &&
@@ -46,10 +47,74 @@ int main (int argc, char *argv[]){
     int totalPaginas = 1u << (32 - s);
     int *tabelaPaginas = malloc(totalPaginas * sizeof(int));
 
+    if (memoria == NULL || tabelaPaginas == NULL) {
+    printf("Erro de alocacao!\n");
+    free(memoria);
+    free(tabelaPaginas);
+    return 1;
+    }
+    
     for (int i =0; i < totalPaginas; i++){
         tabelaPaginas[i]= -1;
     }
+    
+    FILE *arquivo = fopen("/home/livizramosabacaxi69/trabalho_2_SO-/Arquivos para o trabalho2 SO/matriz.log", "r");
+    if (arquivo == NULL) {
+        printf("Erro ao abrir o arquivo!\n");
+        free(memoria);
+        free(tabelaPaginas);
+        return 1;
+    }
 
+    unsigned int endereco;
+    unsigned int pagina;
+    char operacao;
+
+    int time = 0;
+    int pageFaults = 0;
+    int paginasEscritas = 0;
+    int quadrosOcupados = 0;
+
+    while (fscanf(arquivo, "%x %c", &endereco, &operacao) == 2) {
+        pagina = endereco >> s;
+        int quadro = tabelaPaginas[pagina];
+         if (quadro == -1) {
+             pageFaults++;
+              if (quadrosOcupados < numeroQuadros) {
+
+                quadro = quadrosOcupados;
+                quadrosOcupados++;
+                }
+              else {
+                 quadro = 0;
+
+                 if (memoria[quadro].M == 1) {
+                    paginasEscritas++;
+                }
+                tabelaPaginas[memoria[quadro].pagina] = -1;
+             }
+
+            memoria[quadro].pagina = pagina;
+            memoria[quadro].ocupado = 1;
+            memoria[quadro].R = 0;
+            memoria[quadro].M = 0;
+            memoria[quadro].tempoEntrada = time;
+            tabelaPaginas[pagina] = quadro;
+        
+         }
+          memoria[quadro].R = 1;
+          memoria[quadro].ultimoAcesso = time;
+
+        if (operacao == 'W') {
+            memoria[quadro].M = 1;
+        }
+
+        time++;
+    }
+    fclose(arquivo);
+    printf("Total de acessos: %d\n", time);
+    printf("Numero de faltas de paginas: %d\n", pageFaults);
+    printf("Numero de paginas escritas: %d\n", paginasEscritas);
     printf("Algoritmo: %s\n", algoritmo);
     printf("Arquivo: %s\n", nomeArquivo);
     printf("Pagina: %d KB\n", paginaKB);
