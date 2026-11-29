@@ -53,7 +53,7 @@ int main (int argc, char *argv[]){
     free(tabelaPaginas);
     return 1;
     }
-    
+
     for (int i =0; i < totalPaginas; i++){
         tabelaPaginas[i]= -1;
     }
@@ -86,13 +86,19 @@ int main (int argc, char *argv[]){
                 quadrosOcupados++;
                 }
               else {
-                 quadro = 0;
 
+                 if (strcmp(algoritmo, "FIFO") == 0) {
+                    quadro = fifo(memoria, numeroQuadros);
+                    } else {
+                    quadro = 0;
+                  }
+                    
                  if (memoria[quadro].M == 1) {
-                    paginasEscritas++;
-                }
+                     paginasEscritas++;
+                    }
+
                 tabelaPaginas[memoria[quadro].pagina] = -1;
-             }
+                     }
 
             memoria[quadro].pagina = pagina;
             memoria[quadro].ocupado = 1;

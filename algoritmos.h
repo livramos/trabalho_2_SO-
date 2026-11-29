@@ -12,4 +12,6 @@ typedef struct{
 
 } Quadro;
 
+int fifo(Quadro memoria[], int n);
+
 #endif
