@@ -56,7 +56,7 @@ int main (int argc, char *argv[]){
         tabelaPaginas[i]= -1;
     }
     
-    FILE *arquivo = fopen("/home/livizramosabacaxi69/trabalho_2_SO-/Arquivos para o trabalho2 SO/matriz.log", "r");
+    FILE *arquivo = fopen(nomeArquivo, "r");
     if (arquivo == NULL) {
         printf("Erro ao abrir o arquivo!\n");
         free(memoria);
